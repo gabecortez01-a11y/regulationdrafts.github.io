@@ -170,7 +170,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (!extraNameBox) {
                 extraNameBox = document.createElement('div');
                 extraNameBox.className = 'regulation-name-box';
-                extraNameBox.innerHTML = '<textarea placeholder="">graysie</textarea>';
+                extraNameBox.innerHTML = '<textarea placeholder="">johnny caviar</textarea>';
                 nameContainer.appendChild(extraNameBox);
             }
         }

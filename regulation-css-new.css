@@ -99,7 +99,7 @@ home-button:hover, regulation-patreon:hover {
     font-family: Helvetica;
     font-weight: bold;
     font-size: 15px;
-    border-radius: 5px;
+    border-radius: 15px;
 }
 
 /******** draft grid ********/
@@ -117,7 +117,7 @@ home-button:hover, regulation-patreon:hover {
     font-family: Helvetica;
     font-weight: bold;
     font-size: 15px;
-    border-radius: 5px;
+    border-radius: 15px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -175,7 +175,7 @@ home-button:hover, regulation-patreon:hover {
     color: #FFF;
     font-family: Helvetica;
     width: 20%;
-    border-radius: 5px;
+    border-radius: 15px;
     font-weight: bold;
     transition: 0.4s;
     height: 100%;
@@ -186,13 +186,6 @@ home-button:hover, regulation-patreon:hover {
 
 #toggleGrid {
     opacity: 0.7;
-}
-
-button#toggleGrid:hover:before {
-    content: 'summon the british jackal';
-}
-button#toggleGrid:hover span {
-    display: none;
 }
 
 .regulation-randomize:hover, #toggleGrid:hover, button#addButton:hover, button#subtractButton:hover {
@@ -212,7 +205,7 @@ button#toggleGrid:hover span {
     vertical-align: middle;
     background-color: #121212;
     font-weight: bold;
-    border-radius: 5px;
+    border-radius: 15px;
     height: 100%;
     align-items: center;
     justify-content: center;
@@ -239,7 +232,7 @@ button#addButton, button#subtractButton {
     color: #FFF;
     font-family: Helvetica;
     width: 100%;
-    border-radius: 5px;
+    border-radius: 15px;
     font-weight: bold;
     transition: 0.4s;
     height: 100%;
@@ -330,7 +323,7 @@ button#addButton, button#subtractButton {
     color: #FFF;
     font-family: Helvetica;
     width: 39px;
-    border-radius: 5px;
+    border-radius: 15px;
     font-weight: bold;
     transition: 0.4s;
     display: flex;
