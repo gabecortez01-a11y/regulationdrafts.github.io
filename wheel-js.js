@@ -197,7 +197,7 @@ deleteWheel.onclick = () => {
     for (const wheel of wheels) {
         if (wheel.items.includes(active)) {
             wheel.items.splice(wheel.items.indexOf(active), 1);
-            wheel.winner = null;
+            wheel.landing = null;
         }
     }
     selectWheel(wheels[index] || wheels[index - 1]);
@@ -274,7 +274,7 @@ shuffle.onclick = () => {
 
 selection.onclose = () => {
     clearTimeout(pendingSwitch);
-    const index = active.winner;
+    const index = active.landing.index;
     const item = active.items[index];
     if (selection.returnValue !== 'remove') {
         const number = destination(item);
@@ -283,7 +283,7 @@ selection.onclose = () => {
     }
 
     active.items.splice(index, 1);
-    active.winner = null;
+    active.landing = null;
     if (!isText(item)) {
         selectWheel(active);
         return;
@@ -298,7 +298,7 @@ selection.onclose = () => {
 };
 
 function updateItems() {
-    active.winner = null;
+    active.landing = null;
     renderItems();
 }
 
@@ -318,8 +318,8 @@ function renderItems() {
     shuffle.disabled = count < 2;
     wheelButton.disabled = spinButton.disabled = count === 0;
     spinLabel.textContent = count ? 'spin wheel' : 'add an item to spin';
-    if (active.winner != null) spinLabel.textContent = 'spin again';
-    drawWheel(active.winner == null ? 0 : -active.winner * turn / count);
+    if (active.landing) spinLabel.textContent = 'spin again';
+    drawWheel(active.landing?.rotation ?? 0);
 }
 
 // Draw in a 600-unit square, with the first slice centered under the top pointer.
@@ -382,10 +382,11 @@ function drawWheel(rotation) {
 }
 
 function showResult() {
-    const item = active.items[active.winner];
+    const index = active.landing.index;
+    const item = active.items[index];
     const number = destination(item);
     result.textContent = label(item);
-    result.style.color = slices[active.winner].result;
+    result.style.color = slices[index].result;
     document.querySelector('#keep-winner').textContent = number ? 'continue' : 'keep';
     selection.returnValue = '';
     selection.showModal();
@@ -401,9 +402,15 @@ function setSpinning(spinning) {
 
 function spin() {
     const count = active.items.length;
-    const winner = Math.floor(Math.random() * count);
-    const start = -(active.winner || 0) * turn / count;
-    const end = 8 * turn - winner * turn / count;
+    // Measure from the first slice's leading edge. The fractional part sets
+    // where the pointer stops within the winning slice, whose center is at 0.5.
+    const position = Math.random() * count;
+    const landing = {
+        index: Math.floor(position),
+        rotation: (0.5 - position) * turn / count
+    };
+    const start = active.landing?.rotation ?? 0;
+    const end = 8 * turn + landing.rotation;
     const duration = matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 5250;
     const turns = (end - start) / turn;
     // The animation and sound share this curve, including the partial last turn.
@@ -426,7 +433,7 @@ function spin() {
             requestAnimationFrame(frame);
             return;
         }
-        active.winner = winner;
+        active.landing = landing;
         setSpinning(false);
         renderItems();
         showResult();
